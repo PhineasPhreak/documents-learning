@@ -13,11 +13,18 @@ Before starting, ensure you have installed the following:
 
 ### For Linux (Ubuntu, Fedora, Arch)
 
+#### CLI Installation
+
 Use the official installation script via `curl`.
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
+
+#### GUI Installation
+
+Use the official site : [Opencode Desktop](https://opencode.ai/desktop)
+
 
 **After Installation:**
 Restart your terminal or reload your shell configuration for the changes to take effect:
@@ -72,25 +79,30 @@ You must configure Opencode to connect to the local LM Studio server via its con
     ```bash
     nano ~/.config/opencode/opencode.jsonc
     ```
-3.  **Insert the Configuration (Example with Qwen 3 32B):**
+3.  **Insert the Configuration (Example with Gemma 12B and Gemma E4B):**
 
     ```jsonc
     {
-      "$schema": "https://opencode.ai/config.json",
-      "provider": {
-        "lmstudio": {
-          "type": "openai",
-          "name": "LM Studio (local)",
-          "options": {
-            "baseURL": "http://localhost:1234/v1"
-          },
-          "models": {
+        "$schema": "https://opencode.ai/config.json",
+        "providers": {
+            "lmstudio": {
+                "name": "LM-Studio-Local",
+                "env": ["no-key"],
+                "package": "@opencode/ai/providers/openai-compatible",
+                "settings": {
+                    "baseURL": "http://192.168.2.50:1234/v1",
+        },
+        "models": {
+            "google/gemma-4-12b": {
+                "name": "Gemma-12B_Q6_K",
+            },
+
             "google/gemma-4-e4b": {
-              "name": "Gemma4 E4B Q6_K"
-            }
-          }
-        }
-      }
+                "name": "Gemma-E4B-Q6_K",
+            },
+        },
+        },
+        },
     }
     ```
 
